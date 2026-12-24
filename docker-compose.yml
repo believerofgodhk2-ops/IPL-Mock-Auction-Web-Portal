@@ -1,0 +1,14 @@
+# Caddy obtains and renews the HTTPS certificate and passes WebSockets through.
+services:
+  auction:
+    build: .
+    restart: unless-stopped
+    environment: { PUBLIC_URL: "https://${DOMAIN:?set DOMAIN}", TRUST_PROXY: "1", TOKEN_SECRET: "${TOKEN_SECRET:?set TOKEN_SECRET}", HOST_PASSCODE: "${HOST_PASSCODE:-}" }
+    volumes: ["auction-data:/data"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN} --to auction:8787
+    volumes: ["caddy-data:/data"]
+volumes: { auction-data: {}, caddy-data: {} }

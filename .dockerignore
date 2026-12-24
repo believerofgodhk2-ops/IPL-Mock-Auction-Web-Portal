@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+**/dist
+**/release
+.git
+apps/mobile
+apps/desktop
+data/runtime
+test-results
