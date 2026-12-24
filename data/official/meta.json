@@ -1,0 +1,16 @@
+{
+  "dataAsOf": "2026-12-16",
+  "status": "Partly verified",
+  "statusDetail": "Player names, sets, order, base prices and capped status were taken from the IPL's published auction list of 16 December 2026. Eight of ten starting purses reconcile with the IPL site's post-auction figures.",
+  "caveats": [
+    "PBKS: this app uses ₹25.60 Cr as specified. The IPL site's own totals imply ₹24.60 Cr.",
+    "GT: this app uses ₹8.75 Cr as specified. The IPL site's own totals imply ₹9.05 Cr.",
+    "Estimated values, player ratings and batting positions are this app's own estimates, not official data."
+  ],
+  "withdrawn": ["Jake Fraser-McGurk", "Kusal Mendis", "Michael Bracewell", "Will Sutherland", "Riley Meredith", "David Wiese"],
+  "sources": [
+    { "label": "IPL auction list, 16 December 2026 (PDF)", "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/1C2rzkzPKzoAooxX6DUxJ2/b633d1609992f6d5e4b1ba340ecf1be2/TATA_IPL_2027_Auction_List_16th_December.pdf" },
+    { "label": "IPL 2027 squads and purses", "url": "https://www.iplt20.com/auction/2027/teams" },
+    { "label": "IPL 2027 sold players", "url": "https://www.iplt20.com/auction/2027/sold" }
+  ]
+}

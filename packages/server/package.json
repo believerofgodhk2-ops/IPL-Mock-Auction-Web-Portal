@@ -1,0 +1,3 @@
+{ "name": "@auction/server", "version": "1.5.0", "private": true, "type": "module",
+  "scripts": { "dev": "tsx watch src/index.ts", "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/index.js --external:ws" },
+  "dependencies": { "@auction/engine": "*", "ws": "^8.18.0" }, "devDependencies": { "@types/ws": "^8.5.12" } }

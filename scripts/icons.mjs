@@ -1,0 +1,8 @@
+// Renders the app's own gavel icon at every size. Run with: node scripts/icons.mjs
+import { chromium } from '@playwright/test'
+import { mkdirSync, writeFileSync } from 'node:fs'
+const art = (pad, round) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="${round}" fill="#0a1633"/><g transform="translate(256 256) scale(${pad}) translate(-256 -256)"><path d="M70 190 256 96l186 94v20H70z" fill="#1d3470"/><g transform="rotate(45 256 256)"><rect x="150" y="150" width="212" height="112" rx="14" fill="#e8b949"/><rect x="132" y="138" width="34" height="136" rx="10" fill="#ffe29a"/><rect x="346" y="138" width="34" height="136" rx="10" fill="#ffe29a"/><rect x="238" y="262" width="36" height="180" rx="14" fill="#b98524"/></g><rect x="120" y="408" width="272" height="36" rx="10" fill="#e8b949"/></g></svg>`
+const out = new URL('../apps/web/public/icons/', import.meta.url); mkdirSync(out, { recursive: true }); writeFileSync(new URL('icon.svg', out), art(1, 96))
+const b = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), p = await b.newPage()
+for (const [name, size, svg, bg] of [['icon-192', 192, art(1, 96), true], ['icon-512', 512, art(1, 96), true], ['maskable-192', 192, art(.72, 0)], ['maskable-512', 512, art(.72, 0)], ['icon-1024', 1024, art(.82, 0)]]) { await p.setViewportSize({ width: size, height: size }); await p.setContent(`<style>*{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`); await p.screenshot({ path: new URL(name + '.png', out).pathname, omitBackground: !!bg }) }
+await b.close()
