@@ -1,0 +1,7 @@
+const V='auction-93a03bd366e3',F=["/assets/barlow-latin-400-normal-qiz4-Cze.woff2","/assets/barlow-latin-600-normal-DILqtrty.woff2","/assets/barlow-latin-ext-400-normal-HxX4XjxC.woff2","/assets/html2canvas-6qR7Y8on.js","/assets/index-CKYfTE9d.js","/assets/index-CUwwzaVN.css","/assets/index.es-Dm_kBmfr.js","/assets/jspdf.es.min-R0n3h465.js","/assets/jspdf.plugin.autotable-Bg-pM_v2.js","/assets/official-CUCSHVOT.js","/assets/purify.es-tjoRqKlB.js","/assets/saira-condensed-latin-600-normal-0taFJMb7.woff2","/assets/saira-condensed-latin-700-normal-BpDqMSKw.woff2","/assets/saira-condensed-latin-ext-700-normal-rfs_OqX7.woff2","/assets/xlsx-CC8IYjD9.js","/icons/icon-1024.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon.svg","/icons/maskable-192.png","/icons/maskable-512.png","/index.html","/manifest.webmanifest","/samples/custom-pool-sample.csv"]
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F))))
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('auction-')&&x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())))
+addEventListener('message',e=>{if(e.data==='skip')skipWaiting()})
+addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/')||u.pathname==='/ws')return
+if(e.request.mode==='navigate')return e.respondWith(caches.match('/index.html',{cacheName:V}).then(r=>r||fetch(e.request)))
+e.respondWith(caches.match(u.pathname,{cacheName:V}).then(r=>r||fetch(e.request)))})

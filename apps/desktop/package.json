@@ -1,0 +1,11 @@
+{
+  "name": "mock-auction-desktop", "productName": "Mock Auction 2027", "version": "1.5.0", "private": true, "main": "main.cjs",
+  "description": "Unofficial mock of the IPL 2027 player auction", "author": { "name": "Mock Auction", "email": "maintainer@example.com" }, "homepage": "https://example.com",
+  "scripts": { "start": "electron .", "dist:linux": "electron-builder --linux", "dist:win": "electron-builder --win", "dist:mac": "electron-builder --mac" },
+  "devDependencies": { "electron": "^43.0.0", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "com.mockauction.desktop", "publish": null, "directories": { "output": "release", "buildResources": "build" }, "files": ["main.cjs"],
+    "extraResources": [{ "from": "../web/dist", "to": "web" }], "artifactName": "MockAuction-${version}-${os}-${arch}.${ext}", "icon": "build/icon.png",
+    "win": { "target": ["nsis", "msi"] }, "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }, "mac": { "target": ["dmg"], "category": "public.app-category.sports-games", "hardenedRuntime": true }, "linux": { "target": ["AppImage"], "category": "Game" }
+  }
+}
