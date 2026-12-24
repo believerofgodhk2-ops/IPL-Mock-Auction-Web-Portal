@@ -1,0 +1,1 @@
+{ "appId": "com.mockauction.app", "appName": "Mock Auction 2027", "webDir": "www", "backgroundColor": "#0a1633", "android": { "allowMixedContent": false }, "server": { "androidScheme": "https" } }
